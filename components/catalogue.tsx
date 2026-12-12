@@ -83,26 +83,35 @@ export function Catalogue({
           </p>
         </div>
 
-        <div className="flex w-full flex-col gap-2 sm:flex-row lg:w-auto">
-          <div className="relative w-full sm:w-72">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search gift cards, games, software…"
-              className="pl-9 pr-9"
-              aria-label="Search products"
-            />
-            {query ? (
-              <button
-                type="button"
-                onClick={() => setQuery("")}
-                aria-label="Clear search"
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:bg-secondary"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            ) : null}
+        <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-end lg:w-auto">
+          <div className="w-full sm:w-72">
+            <label
+              htmlFor="catalogue-search"
+              className="mb-1.5 block text-xs font-medium text-muted-foreground"
+            >
+              Search gift cards, games, software
+            </label>
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                id="catalogue-search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search gift cards, games, software…"
+                className="pl-9 pr-9"
+                aria-label="Search products"
+              />
+              {query ? (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear search"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:bg-secondary"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              ) : null}
+            </div>
           </div>
 
           <div className="relative">
