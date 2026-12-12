@@ -7,8 +7,9 @@ import { cn, formatDate, formatPrice } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-export default async function OrderPage({ params }: { params: { id: string } }) {
-  const order = await getOrder(params.id);
+export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const order = await getOrder(id);
 
   if (!order) {
     return (
@@ -16,7 +17,7 @@ export default async function OrderPage({ params }: { params: { id: string } }) 
         <div className="mx-auto max-w-lg rounded-3xl border border-dashed border-border p-10 text-center">
           <h1 className="text-xl font-semibold">Order not found</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            We could not find order <span className="font-mono">{params.id}</span>. Order lookups
+            We could not find order <span className="font-mono">{id}</span>. Order lookups
             are available for orders created by this store instance — contact support with your
             reference if you need a copy.
           </p>
