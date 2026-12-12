@@ -1,0 +1,1 @@
+Refined marketplace edition. Original Supabase product fetch, pricing, admin and checkout retained. No live database snapshot is included. Set the environment variables from .env.example in your deployment. Homepage now puts the searchable catalogue directly after the hero. Production build and database connectivity not verified.
